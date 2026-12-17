@@ -136,7 +136,7 @@ state := some "tab:Cells"
 state := some "tab:Cells"
 %%%
 
-:::svg "figures/organelles.svg"
+:::svg "figures/organelles-pic.svg"
 :::
 
 # Plant cells have {class "hl"}[a wall and chloroplasts]
@@ -145,7 +145,7 @@ state := some "tab:Cells"
 state := some "tab:Cells"
 %%%
 
-:::svg "figures/plantanimal.svg"
+:::svg "figures/plantanimal-pic.svg"
 :::
 
 # Bound ribosomes make proteins {class "hl"}[that leave the cell]
@@ -154,7 +154,7 @@ state := some "tab:Cells"
 state := some "tab:Cells"
 %%%
 
-:::svg "figures/endomembrane.svg"
+:::svg "figures/endomembrane-pic.svg"
 :::
 
 # Mitochondria and chloroplasts {class "hl"}[were once bacteria]
@@ -197,7 +197,7 @@ Cell B | Surface 54 µm², volume 27 µm³, ratio 2
 state := some "tab:Membranes"
 %%%
 
-:::svg "figures/mosaic.svg"
+:::svg "figures/mosaic-pic.svg"
 :::
 
 # Small nonpolar molecules cross. {class "hl"}[Ions need a protein]
@@ -578,4 +578,5 @@ state := some "end"
 * OpenStax, Biology for AP Courses: chapter 4 (cells, endosymbiosis), chapter 5 (membranes, tonicity, the sodium-potassium pump)
 * OpenStax, Biology for AP Courses: chapter 6 (ATP, enzymes), chapter 7 (respiration), chapter 8 (photosynthesis)
 * OpenStax, Biology for AP Courses: chapter 9 (cell communication, quorum sensing), chapter 10 (cell cycle, cancer)
+* Pictures of the animal cell, the plant cell, the endomembrane system and the cell membrane: Mariana Ruiz (LadyofHats), Wikimedia Commons, public domain. The labels were removed and drawn again.
 :::

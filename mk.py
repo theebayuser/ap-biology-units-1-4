@@ -49,15 +49,15 @@ d += q(T, 'Practice:', 'count the water molecules', 'Hydrolysis breaks a chain o
 # ---- Unit 2: Cells
 T = 'Cells'
 d += f(T, 'Prokaryotes lack', 'a nucleus and organelles', 'prokeuk')
-d += f(T, 'Each organelle', 'has one main job', 'organelles')
-d += f(T, 'Plant cells have', 'a wall and chloroplasts', 'plantanimal')
-d += f(T, 'Bound ribosomes make proteins', 'that leave the cell', 'endomembrane')
+d += f(T, 'Each organelle', 'has one main job', 'organelles-pic')
+d += f(T, 'Plant cells have', 'a wall and chloroplasts', 'plantanimal-pic')
+d += f(T, 'Bound ribosomes make proteins', 'that leave the cell', 'endomembrane-pic')
 d += f(T, 'Mitochondria and chloroplasts', 'were once bacteria', 'endosymbiosis')
 d += f(T, 'Small cells have', 'more surface per volume', 'savol')
 d += q(T, 'Practice:', 'which cube exchanges faster?', 'Cell A is a cube with 1 µm sides. Cell B is a cube with 3 µm sides. Which cell exchanges materials faster for its size?', 'Cell A | Surface 6 µm², volume 1 µm³, ratio 6\nCell B | Surface 54 µm², volume 27 µm³, ratio 2\n> Answer | Cell A: its ratio is three times larger')
 # ---- Unit 2: Membranes
 T = 'Membranes'
-d += f(T, 'The membrane is', 'a fluid mosaic', 'mosaic')
+d += f(T, 'The membrane is', 'a fluid mosaic', 'mosaic-pic')
 d += f(T, 'Small nonpolar molecules cross.', 'Ions need a protein', 'permeable')
 d += f(T, 'Passive needs no energy,', 'active uses ATP', 'transport')
 d += f(T, 'Vesicles move', 'large molecules', 'bulk')
