@@ -1,0 +1,64 @@
+/* Case tabs. Change --brand, --brand-ink, --second for the subject. Text on --brand uses --brand-ink: it needs 4.5 to 1.
+   States: "cover", "end", "tab:Section_name". Classes: who, object, pics (one, wide), mix, banner, verdict, source. */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
+:root {
+  --brand: #f7971c; --brand-ink: #1a1a1a; --second: #13766a; --corner: #f3f3f3;
+  --ground: #fff; --ink: #1a1a1a; --mute: #5d5d5d; --rule: #c9c9c9; --tint: #fdebd2;
+  --pad: 88px 81px 20px; --gap: 18px; --lead: 1.3; --code: 24px; --code-ground: #f5f5f5; --t0: 100px; --t1: 44px; --t2: 28px; --t3: 24px; --t4: 20px; --t5: 14px;  /* the only text sizes: cover, title, body, box, label, source */
+  --s1: #f7971c; --s2: #13766a; --s3: #1a1a1a;
+  --r-main-font: "Be Vietnam Pro", "Helvetica Neue", sans-serif; --r-heading-font: var(--r-main-font);
+  --r-main-font-size: 28px; --r-main-color: var(--ink); --r-heading-color: var(--ink); --r-link-color: inherit; --r-link-color-hover: var(--second);
+}
+.reveal .slides section h2 { font-size: var(--t1); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+/* Tabs */
+.reveal .tabs { position: absolute; inset: 0 0 auto; display: flex; height: 60px; background: var(--brand); }
+.reveal .tabs a { flex: 1 1 0; display: grid; place-items: center; color: var(--brand-ink); font-size: var(--t4); }
+.reveal .tabs a[aria-current] { background: var(--ground); color: var(--ink); font-weight: 700; }
+/* Cover */
+.reveal .slides section[data-state~="cover"] { --pad: 64px 560px 60px 84px; justify-content: space-between; isolation: isolate; }
+.reveal section[data-state~="cover"]::before, .reveal section[data-state~="cover"]::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cover, var(--brand)); clip-path: polygon(0 0, 899px 0, 0 514px); }
+.reveal section[data-state~="cover"]::after { background: var(--corner); clip-path: polygon(899px 0, 100% 0, 100% 219px); }
+.reveal .slides section[data-state~="cover"] h2 { width: 720px; font-size: var(--t0); font-weight: 800; line-height: 1.08; letter-spacing: -.04em; text-wrap: wrap; }
+.reveal section[data-state~="cover"] .who { font-size: var(--t1); font-weight: 700; line-height: 1.15; }
+.reveal .object { position: absolute; left: 800px; top: 200px; width: 370px; } .reveal .slides section .object img { display: block; width: 100%; image-rendering: pixelated; }
+/* End */
+.reveal .slides section[data-state~="end"] { --ground: var(--second); --ink: var(--on-point, #fff); --pad: 0 560px 0 84px; justify-content: center; }
+.reveal .slides section[data-state~="end"] h2 { font-size: var(--t0); font-weight: 800; } .reveal section[data-state~="end"] .object { top: 175px; padding: 24px; box-sizing: border-box; background: #fff; }
+/* Figures: original pictures get one frame, drawings have none */
+.reveal svg.fig { display: block; flex: none; max-width: 100%; height: auto; font-family: var(--r-main-font); }
+.reveal .pics { display: flex; gap: 24px; justify-content: space-around; align-items: center; height: 534px; box-sizing: border-box; padding: 8px; border: 1px solid var(--rule); }
+.reveal .slides section .pics p { line-height: 0; } .reveal .slides section .pics img { display: block; max-width: 100%; max-height: 516px; }
+.reveal .pics.one { justify-content: center; } .reveal .slides section .pics.one img { height: 516px; width: auto; object-fit: contain; }
+.reveal .slides section .pics.wide img { height: auto; width: 1100px; }
+.reveal .mix { display: grid; gap: 36px; align-items: center; height: 534px; }
+.reveal .mix > :is(p, div) { min-width: 0; } .reveal .mix > p:has(img) { align-self: stretch; display: grid; align-items: center; padding: 8px; border: 1px solid var(--rule); } .reveal .slides section .mix img { display: block; width: 100%; }
+.reveal .mix h3 { font-size: var(--t2); margin-bottom: 10px; }
+.reveal .source { margin-top: auto; font-size: var(--t5); color: var(--mute); }
+.reveal .banner { padding: 18px 24px; background: var(--second); color: var(--on-point, #fff); font-size: var(--t2); font-weight: 600; text-align: center; }
+.reveal .verdict { padding: 26px 32px; background: var(--second); color: var(--on-point, #fff); font-size: var(--t3); } .reveal .verdict strong { display: block; font-size: var(--t1); line-height: 1.1; letter-spacing: -.02em; }
+
+/* Units 1 to 4. Blue is water. Orange is energy: light, ATP, NADH and electrons with high energy. Green is the result or the key part. */
+:root { --brand: #12352f; --brand-ink: #fff; --second: #0b7a55; --ink: #14201d; --mute: #55605c; --rule: #b9c4bf; --tint: #e7f1ec; --cell: #f2f7f4; --cover: #d6ebe1; --corner: #12352f; --wa: #1b62b0; --en: #b84a0a; }
+.reveal svg.fig { overflow: visible; }
+.fig .t20 { font-size: 20px; } .fig .t24 { font-size: 24px; } .fig .t28 { font-size: 28px; } .fig .t44 { font-size: 44px; } .fig text { fill: var(--ink); } .fig .b { font-weight: 700; } .fig .mu { fill: var(--mute); } .fig .sup { font-size: .7em; }
+.fig :is(text, tspan).v { fill: var(--second); } .fig :is(text, tspan).wa { fill: var(--wa); font-weight: 700; } .fig :is(text, tspan).en { fill: var(--en); font-weight: 700; } .fig .m { font-family: KaTeX_Math; font-style: italic; } .fig .mr { font-family: KaTeX_Main; } .fig .w { fill: #fff; } .fig .mono { font-variant-numeric: tabular-nums; }
+.fig .ln { fill: none; stroke: var(--ink); stroke-width: 3; } .fig .th { fill: none; stroke: var(--rule); stroke-width: 2; } .fig .lv { fill: none; stroke: var(--second); stroke-width: 4; } .fig .dash { stroke-dasharray: 8 7; } .fig .ar { marker-end: url(#ah); }
+.fig .fwa { fill: var(--wa); } .fig .fen { fill: var(--en); } .fig .fv { fill: var(--second); } .fig .fi { fill: var(--ink); } .fig .ft { fill: var(--tint); } .fig .fr { fill: var(--rule); } .fig .fw { fill: var(--ground); }
+.fig .cell { fill: var(--cell); stroke: var(--brand); stroke-width: 3; vector-effect: non-scaling-stroke; } .fig .cell.bad { stroke: var(--second); stroke-width: 5; } .fig .box { fill: var(--ground); stroke: var(--ink); stroke-width: 3; } .fig .ring { fill: none; stroke: var(--second); stroke-width: 5; }
+.fig .tid { fill: none; stroke-linecap: round; } .fig .cen { fill: var(--ink); } .fig .petal { stroke: var(--ink); stroke-width: 1.5; } .fig .pea { stroke: var(--ink); stroke-width: 1.5; }
+/* Motion. A moving item glides to its place for the step. Entries run one time when the slide appears, in less than one second. */
+.fig .move { transition: transform .9s cubic-bezier(.5, 0, .2, 1), opacity .4s; } .fig .on { opacity: 0; transition: opacity .35s; } .fig .on.now { opacity: 1; transition-delay: .25s; }
+html:not(.reveal-print) .reveal section.present .fig .pop { animation: pop .4s var(--d, 0s) both; transform-box: fill-box; transform-origin: 50% 50%; }
+html:not(.reveal-print) .reveal section.present .fig .up { animation: up .6s var(--d, 0s) cubic-bezier(.3, 0, .2, 1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+html:not(.reveal-print) .reveal section.present .fig .wide { animation: wide .6s var(--d, 0s) cubic-bezier(.3, 0, .2, 1) both; transform-box: fill-box; transform-origin: 0 50%; }
+html:not(.reveal-print) .reveal section.present .fig .draw { stroke-dasharray: 1; animation: draw .8s var(--d, 0s) ease-in-out both; }
+@keyframes pop { from { opacity: 0; transform: scale(.7); } } @keyframes up { from { transform: scaleY(0); } } @keyframes wide { from { transform: scaleX(0); } } @keyframes draw { from { stroke-dashoffset: 1; } }
+.fig .kc { fill: var(--brand); }
+.reveal .ask { margin-top: 24px; font-size: var(--t2); } .reveal .slides section .ask ~ * { margin-top: 72px; }
+.reveal .refs { font-size: var(--t4); } .reveal .refs li { margin-bottom: 14px; }
+.reveal section[data-state~="cover"] .object { left: 790px; top: 170px; width: 420px; }
+.reveal .slides section[data-state~="end"] { --pad: 0 120px 0 84px; }
+/* Cover: water molecules pass down through the channel, again and again. */
+html:not(.reveal-print) .reveal section.present .fig .flow { animation: flow 3s var(--d, 0s) linear infinite; }
+@keyframes flow { from { transform: translateY(-60px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateY(100px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .reveal .fig .flow { animation: none !important; } }

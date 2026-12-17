@@ -1,0 +1,36 @@
+/* Structure for a 1280x720 deck. Put all design choices in theme.css. */
+.reveal .slides > section, .reveal .slides > .pdf-page > section {
+  box-sizing: border-box; height: 720px; padding: var(--pad); text-align: left;
+  flex-direction: column; gap: var(--gap); color: var(--ink); background: var(--ground); }
+.reveal .slides > section.present { display: flex !important; }  /* reveal.js writes display: block inline */
+/* reveal.js print CSS forces display: block and padding: 0, so each rule here needs !important. */
+html.reveal-print .reveal .slides .pdf-page > section { display: flex !important; padding: var(--pad) !important; top: 0 !important; left: 0 !important; height: 720px !important; }
+
+.reveal .slides section :is(h1, h2, h3) { margin: 0; color: inherit; text-transform: none; text-shadow: none; text-wrap: balance; }
+.reveal .slides section p { margin: 0; line-height: var(--lead); }
+.reveal :is(ul, ol) { display: block; margin: 0 0 0 1.1em; padding: 0; line-height: var(--lead); }
+.reveal li { margin: 0 0 .42em; } .reveal li:last-child { margin-bottom: 0; } .reveal li li { font-size: .86em; }
+.reveal .slides section img { margin: 0; max-width: 100%; max-height: none; }
+.reveal table { margin: 0; width: 100%; }
+.reveal .katex { font-size: 1.05em; white-space: nowrap; }  /* a formula must not break across lines */
+
+/* Lean code. The library default is 0.55em (16px), 95% width, a shadow, and an inline background. */
+.reveal .slides section code.hl.lean.block { width: 100%; max-width: 100%; margin: 0; flex-shrink: 0; font-size: var(--code); box-shadow: none; border-radius: 0; background: var(--code-ground) !important; }
+.reveal .slides section .code-with-panel { width: 100% !important; max-width: 100% !important; margin: 0 !important; box-shadow: none; border-radius: 0; }
+.reveal .slides section .panel-cell { background: var(--code-ground) !important; }
+
+/* Commands from Deck.lean */
+.reveal .columns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 44px; }
+.reveal :is(.column, .card) { display: flex; flex-direction: column; gap: 14px; }
+.reveal .logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 24px; }
+.reveal .logos p { display: grid; justify-items: center; gap: 4px; font-size: 18px; } .reveal .logos img { height: 64px; object-fit: contain; }
+.reveal .flow { display: flex; align-items: center; } .reveal .flow p:nth-child(odd) { flex: 1 1 0; } .reveal .flow p:nth-child(even) { flex: 0 0 150px; text-align: center; }
+.reveal .chart { margin: 0; } .reveal .chart svg { display: block; width: 100%; font-family: inherit; }
+.reveal .chart .s1 { fill: var(--s1); --c: var(--s1); } .reveal .chart .s2 { fill: var(--s2); --c: var(--s2); } .reveal .chart .s3 { fill: var(--s3); --c: var(--s3); }
+.reveal .chart text { fill: var(--ink); font-size: 19px; } .reveal .chart .grid { stroke: color-mix(in srgb, var(--ink) 15%, transparent); }
+.reveal .chart .legend { display: flex; gap: 24px; font-size: 20px; } .reveal .chart .legend span::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 8px; background: var(--c); }
+
+/* Motion stops for the PDF and for people who ask for less motion. */
+html.reveal-print .reveal *, html.reveal-print .reveal *::before, html.reveal-print .reveal *::after { animation: none !important; transition: none !important; }
+html.reveal-print .reveal .fragment:not(.fade-out, .fade-in-then-out, .current-visible) { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .reveal *, .reveal *::before, .reveal *::after { animation: none !important; transition: none !important; } }

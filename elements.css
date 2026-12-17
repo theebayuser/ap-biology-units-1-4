@@ -1,0 +1,123 @@
+/* The layout elements of Elements.lean. One color has one meaning in all of them:
+   --brand is the structure (headers, codes, steps), --second (or --point, when the theme sets it) is the result or the one item that matters, gray is context.
+   The values after each comma are for a theme that does not set the variable. */
+.reveal .slides section { --pt: var(--point, var(--second, #13766a)); --on-pt: var(--on-point, #fff); }
+.el { --e-brand: var(--brand, var(--s1, #2f55c8)); --e-on: var(--brand-ink, #fff); --e-ink: var(--ink, #1a1a1a); --e-paper: var(--ground, #fff);
+  --e-tint: var(--tint, color-mix(in srgb, var(--e-brand) 16%, var(--e-paper))); --e-mute: var(--mute, color-mix(in srgb, var(--e-ink) 68%, var(--e-paper))); --e-rule: var(--rule, color-mix(in srgb, var(--e-ink) 25%, var(--e-paper)));
+  --e1: var(--t1, 44px); --e3: var(--t3, 24px); --e4: var(--t4, 20px); }
+.reveal .el { position: relative; flex: none; box-sizing: border-box; max-width: 100%; font-size: var(--e3); line-height: 1.25; color: var(--e-ink); }
+.reveal .el *, .reveal .el *::before, .reveal .el *::after { box-sizing: border-box; }
+.reveal .slides section .el p { line-height: 1.25; text-wrap: pretty; }
+.reveal .slides section .el .h { font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.reveal .slides section .el .t { font-size: var(--e4); }
+.reveal .slides section .el .v { font-size: var(--e1); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+.reveal .slides section .el .w + .w, .reveal .slides section .el .t + .t { margin-top: 8px; }
+.reveal .slides section .el .axis { font-size: var(--e4); font-weight: 600; color: var(--e-mute); text-align: center; }
+.reveal .slides section .el .axis.y { writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* The result in the title, the line to the next slide, a picture in a drawn object */
+.reveal .hl { color: var(--pt); }
+.reveal .lead { display: flex; align-items: center; gap: 14px; margin-top: auto; font-size: var(--t3, 24px); font-weight: 600; }
+.reveal .lead::before { content: ""; flex: none; width: 44px; height: 20px; background: var(--brand, var(--s1)); clip-path: polygon(0 40%, 62% 40%, 62% 0, 100% 50%, 62% 100%, 62% 60%, 0 60%); }
+.reveal .frame { justify-self: center; align-self: center; width: fit-content; padding: 14px; border-radius: 30px; background: #1a1a1a; outline: 2px solid var(--rule, transparent); line-height: 0; }
+.reveal .slides section .frame :is(img, svg) { display: block; width: auto; max-width: 100%; height: auto; max-height: 500px; border-radius: 18px; } .reveal .slides section:has(.lead) .frame :is(img, svg) { max-height: 430px; }
+
+.el-equation { display: flex; align-items: stretch; } .el-equation .term { display: flex; align-items: center; flex: 1 1 0; } .el-equation .term + .term { flex-basis: 64px; }
+.el-equation .op { flex: 0 0 64px; text-align: center; font-size: var(--e1); font-weight: 600; } .el-equation .i { flex: 1 1 0; align-self: stretch; min-width: 130px; padding: 24px 16px; text-align: center; background: var(--e-tint); }
+.el-equation .t { margin-top: 8px !important; } .el-equation .term:first-child .i { background: none; border: 3px solid var(--e-ink); }
+.el-equation .term.pt .i { background: var(--pt); color: var(--on-pt); border-color: var(--pt); }
+
+.el-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; }
+.el-tiles .i { padding: 22px 24px; background: var(--e-tint); } .el-tiles .h { margin-top: 8px !important; } .el-tiles .t { margin-top: 14px !important; padding-top: 12px; border-top: 2px solid color-mix(in srgb, currentColor 35%, transparent); }
+.el .i.pt { background: var(--pt); color: var(--on-pt); }
+
+.el-chain { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 44px; }
+.el-chain .i { position: relative; padding: 22px 20px; background: var(--e-tint); } .el-chain .h + .t { margin-top: 10px; }
+.el-chain .i + .i::before { content: ""; position: absolute; right: calc(100% + 10px); top: 50%; width: 24px; height: 28px; margin-top: -14px; background: var(--e-ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+.el-linked { display: grid; row-gap: 12px; } .el-linked .h { padding-bottom: 2px; }
+.el-linked .i { display: flex; align-items: center; min-height: 64px; padding: 10px 18px; background: var(--e-tint); } .reveal .slides section .el-linked .i .t { font-size: var(--e3); line-height: 1.2; }
+.el-linked .i:not(.last) { background: none; box-shadow: inset 0 0 0 2px var(--e-rule); } .el-linked .i.last { font-weight: 600; } .el-linked .i.pt:not(.last) { background: none; color: inherit; box-shadow: inset 0 0 0 3px var(--pt); }
+.el-linked .to { align-self: center; height: 20px; margin: 0 8px; background: var(--e-ink); clip-path: polygon(0 42%, 60% 42%, 60% 0, 100% 50%, 60% 100%, 60% 58%, 0 58%); }
+
+.el-phases { display: grid; grid-template-rows: auto auto auto; gap: 0 20px; } .el-phases .i { display: grid; grid-template-rows: subgrid; grid-row: 1 / 4; row-gap: 16px; } .el-phases .i.pt { background: none; color: inherit; }
+.el-phases .head { padding: 14px 34px 14px 22px; background: var(--e-brand); color: var(--e-on); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); } .el-phases .pt .head { background: var(--pt); color: var(--on-pt); }
+.el-phases .work { padding: 0 18px 0 22px; } .el-phases .gate { position: relative; display: grid; align-items: center; margin-right: 14px; padding: 14px 40px 14px 22px; border: 3px solid var(--e-ink); }
+.el-phases .gate::after { content: ""; position: absolute; right: -19px; top: calc(50% - 17px); width: 34px; height: 34px; transform: rotate(45deg); background: var(--e-ink); border: 5px solid var(--e-paper); outline: 3px solid var(--e-ink); outline-offset: -3px; }
+
+.el-tabcards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; } .el-tabcards .i { display: flex; flex-direction: column; } .el-tabcards .i.pt { background: none; color: inherit; }
+.el-tabcards .tab { width: fit-content; min-width: 84px; margin-left: 0; padding: 8px 20px 26px !important; font-weight: 800; text-align: center; background: var(--e-brand); color: var(--e-on); } .el-tabcards .pt .tab { background: var(--pt); color: var(--on-pt); }
+.el-tabcards .card { display: block; flex: 1; position: relative; margin-top: -16px; padding: 20px 22px; background: var(--e-paper); border: 3px solid var(--e-brand); } .el-tabcards .pt .card { border-color: var(--pt); } .el-tabcards .h + .w { margin-top: 12px; }
+
+.el-hub { container-type: inline-size; height: 500px; } .el-hub .spoke { --bw: min(290px, 31cqw); --x: calc(var(--c) * (50cqw - var(--bw) / 2)); --y: calc(var(--s) * 200px); }
+.el-hub .ray { position: absolute; left: 50%; top: 50%; width: hypot(var(--x), var(--y)); height: 3px; margin-top: -1.5px; background: var(--e-rule); transform-origin: 0 50%; transform: rotate(atan2(var(--y), var(--x))); }
+.el-hub .at { position: absolute; left: calc(50% + var(--x) - var(--bw) / 2); top: calc(50% + var(--y)); width: var(--bw); transform: translateY(-50%); } .el-hub .i { padding: 14px 24px; background: var(--e-tint); text-align: center; } .el-hub .pt .i { background: var(--pt); color: var(--on-pt); } .el-hub .h + .t { margin-top: 4px; }
+.el-hub .score { position: absolute; right: -18px; top: -18px; display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 8px !important; border-radius: 22px; border: 3px solid var(--e-paper); background: var(--e-ink); color: var(--e-paper); font-size: var(--e4); font-weight: 700; }
+.el-hub .center { position: absolute; left: calc(50% - 90px); top: calc(50% - 90px); display: grid; place-items: center; width: 180px; height: 180px; padding: 18px; border-radius: 50%; text-align: center; background: var(--e-brand); color: var(--e-on); border: 8px solid var(--e-paper); }
+
+.el-layers { display: grid; grid-template-columns: minmax(0, 1fr) 210px; } .el-layers .body { display: grid; gap: 10px; padding: 14px; background: var(--e-tint); }
+.el-layers .over { padding: 12px 18px; text-align: center; background: var(--e-paper); } .el-layers .row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; } .el-layers .row .i { min-height: 170px; padding: 18px 16px; background: var(--e-paper); } .el-layers .row .i.pt, .el-layers .over.pt { background: var(--pt); color: var(--on-pt); } .el-layers .h + .t { margin-top: 10px; }
+.el-layers .tip { display: grid; place-items: center start; padding: 0 70px 0 12px; background: var(--e-brand); color: var(--e-on); clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%); }
+
+.el-matrix { display: grid; grid-template-columns: 44px minmax(0, 1fr); } .el-matrix .cells { display: grid; grid-template: repeat(2, minmax(190px, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 0 10px 10px; border-left: 3px solid var(--e-ink); border-bottom: 3px solid var(--e-ink); }
+.el-matrix .i { padding: 20px 22px; background: var(--e-tint); } .el-matrix .i.pt { background: var(--pt); } .el-matrix .h + .t { margin-top: 8px; } .el-matrix .axis.x { grid-column: 2; padding-top: 8px; }
+
+.el-change { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .el-change .i, .el-change .i.pt { background: none; color: inherit; } .el-change .plot { position: relative; height: 330px; margin-top: 60px; border-bottom: 3px solid var(--e-ink); }
+.el-change .bar { position: absolute; left: 14%; right: 14%; min-height: 3px; background: var(--e-brand); } .el-change .total .bar { background: var(--e-ink); } .el-change .down .bar { background: var(--e-paper); border: 4px solid var(--e-brand); } .el-change .pt .bar { background: var(--pt); border-color: var(--pt); }
+.reveal .slides section .el-change .v { position: absolute; left: 0; right: 0; font-size: var(--e3); font-weight: 700; letter-spacing: 0; text-align: center; } .el-change .link { position: absolute; left: 86%; width: 28%; height: 2px; background: var(--e-mute); }
+.el-change .t { padding: 10px 6px 0 !important; text-align: center; text-wrap: balance !important; } .reveal .slides section .el-change .unit { position: absolute; left: 0; top: 0; font-size: var(--e4); color: var(--e-mute); }
+
+.el-plane { display: grid; grid-template-columns: 44px minmax(0, 1fr); } .el-plane.keyed { grid-template-columns: 44px minmax(0, 600px) minmax(200px, 1fr); } .el-plane .plot { position: relative; height: 470px; border-left: 3px solid var(--e-ink); border-bottom: 3px solid var(--e-ink); }
+.el-plane .axis.x { grid-column: 2; padding-top: 8px; } .el-plane .cells { display: grid; gap: 3px; height: 100%; padding: 0 0 3px 3px; } .el .cell { background: color-mix(in srgb, var(--e-brand) calc(var(--f) * var(--fill, 1)), var(--e-paper)); } .el-plane .cell { box-shadow: inset 0 0 0 1px var(--e-rule); }
+.el-plane .i, .el-plane .i.pt { position: absolute; background: none; } .el-plane .code .t { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 0 -22px -22px; border-radius: 50%; background: var(--e-ink); color: var(--e-paper); font-weight: 700; } .el-plane .code.pt .t { background: var(--pt); color: var(--on-pt); }
+.el-plane .dot::before { content: ""; position: absolute; left: -11px; bottom: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--e-brand); } .el-plane .dot.pt::before { background: var(--pt); } .el-plane .dot.pt { background: none; color: var(--pt); font-weight: 700; }
+.reveal .slides section .el-plane .dot .t { position: absolute; left: 20px; bottom: -14px; white-space: nowrap; font-size: var(--e3); line-height: 1.2; } .reveal .slides section .el-plane .dot.left .t { left: auto; right: 20px; }
+.el-plane .key { grid-area: 1 / 3; align-self: center; display: grid; gap: 14px; padding-left: 40px; } .el-plane .row, .el-parts .i { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; } .el .c { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: var(--e4) !important; font-weight: 700; }
+.el-plane .c { background: var(--e-ink); color: var(--e-paper); } .el-plane .row.pt .c { background: var(--pt); color: var(--on-pt); } .el-plane .row.pt .w { font-weight: 700; }
+
+.el-levels { display: grid; gap: 6px; } .el-levels > .h { align-self: end; padding: 0 6px 6px !important; text-align: center; } .el-levels .name { display: grid; align-items: center; padding-right: 16px !important; } .el-levels .cell { display: grid; place-items: center; min-height: 62px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--e-rule); } .el-levels .name.pt { color: var(--pt); font-weight: 700; } .el-levels .cell.pt { box-shadow: inset 0 0 0 4px var(--pt); }
+
+.el-spans { display: grid; gap: 10px 0; } .reveal .slides section .el-spans .unit { padding: 8px 4px; text-align: center; font-size: var(--e4); font-weight: 600; border-bottom: 3px solid var(--e-ink); } .el-spans .name { grid-column: 1; align-self: center; padding-right: 16px !important; font-weight: 600; } .el-spans .name.pt { color: var(--pt); }
+.el-spans .lane { grid-column: 2 / -1; background: color-mix(in srgb, var(--e-rule) 25%, var(--e-paper)); } .el-spans .i { display: flex; align-items: center; min-height: 62px; padding: 8px 30px 8px 16px; background: var(--e-brand); color: var(--e-on); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); } .el-spans .i.pt { background: var(--pt); color: var(--on-pt); }
+
+.el-spine { display: grid; column-gap: 8px; } .el-spine .unit { padding: 14px 6px; text-align: center; background: var(--e-brand); color: var(--e-on); } .el-spine .i { position: relative; padding: 14px 18px; } .el-spine .i.pt { background: none; color: var(--pt); font-weight: 700; }
+.reveal .slides section .el-spine .i .t { font-size: var(--e3); } .el-spine .i::after { content: ""; position: absolute; left: 6px; right: 6px; height: 18px; border: 3px solid currentColor; } .el-spine .above { align-self: end; padding-bottom: 42px; } .el-spine .above::after { bottom: 10px; border-bottom: 0; } .el-spine .below { padding-top: 42px; } .el-spine .below::after { top: 10px; border-top: 0; }
+
+.el-parts { display: grid; gap: 16px; } .el-parts .c { background: var(--e-ink); color: var(--e-paper); } .reveal .slides section .el-parts .w { font-size: var(--t2, 28px); font-weight: 600; } .el-parts .i.pt { background: none; color: inherit; } .el-parts .pt .c { background: var(--pt); color: var(--on-pt); }
+.reveal section[data-state~="cover"] .el-parts { position: absolute; left: 820px; top: 290px; }
+
+/* Corners: boxes that hold text have one radius in the full deck, and it is 0. Set --radius in theme.css to change all of them.
+   Bars, filled cells, tabs and arrows stay sharp, because their edges show a value or join a neighbor. Circles are codes, scores and points. */
+.reveal .slides section :is(.el-equation .i, .el-tiles .i, .el-chain .i, .el-linked .i, .el-hub .i, .el-matrix .i, .el-layers .over, .el-layers .row .i, .el-tabcards .card, .el-phases .gate, .viz .b, .mark, .brandmark img) { border-radius: var(--radius, 0); }
+
+/* Pictures and logos in a cell. A logo stands on a white plate, so that its own colors stay correct on each ground. */
+.el-src { display: none !important; }
+.reveal .slides section .el .mark { display: block; width: auto; height: 48px; max-width: 100%; padding: 5px 8px; background: #fff; object-fit: contain; }
+.reveal .slides section .el p:has(> .mark) { display: flex; align-items: center; gap: 12px; } .reveal .slides section :is(.el-hub, .el-equation) p:has(> .mark) { justify-content: center; }
+.reveal .slides section .el-hub .center .mark { height: 84px; max-width: 130px; } .reveal .slides section .el-hub .center:has(.mark) { background: #fff; border-color: var(--e-brand); }
+.reveal .slides section .el-tabcards .w > .mark:only-child { width: 100%; height: 170px; padding: 0; border-radius: 0; object-fit: cover; }
+.el-plane .dot:has(.mark)::before { display: none; } .reveal .slides section .el-plane .dot .t:has(.mark) { left: 0; right: auto; bottom: 0; transform: translate(-50%, 50%); } .reveal .slides section .el-plane .dot.pt .mark { outline: 4px solid var(--pt); }
+
+/* A slide that holds only figures: the figures are in the center of the space below the title. With other text, they start at the top. */
+.reveal .slides section:not([data-state~="cover"], [data-state~="end"], :has(> :not(h1, h2, h3, nav, aside, .el, .viz, .chart, .flow, .side, .under, .lead, .source, .el-src, .brandmark, svg.fig))) {
+  & > :is(.el, .viz, .chart, .flow, .side, .under, svg.fig):not(:is(.el, .viz, .chart, .flow, .side, .under, svg.fig) ~ *) { margin-top: auto; }
+  & > :is(.el, .viz, .chart, .flow, .side, .under, svg.fig):not(:has(~ :is(.el, .viz, .chart, .flow, .side, .under, svg.fig))) { margin-bottom: auto; }
+  & > :is(.el, .viz, svg.fig) { margin-inline: auto; }
+  & > .el ~ .el { margin-top: 28px; }
+  & > :is(.lead, .source) { margin-top: 0; }
+}
+
+/* Bullets with a figure. side: the figure and the list are next to each other. under: one short text below each part of a wide figure. */
+.reveal .side { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; align-items: center; } .reveal .side:has(> :first-child:is(ul, ol, p, .steps, .column)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+.reveal .side > * { min-width: 0; } .reveal .side > .frame, .reveal .side > :has(> img:only-child) { justify-self: center; width: fit-content; }
+.reveal :is(.side, .under) ul { list-style: none; margin: 0; font-size: var(--t3, 24px); line-height: 1.3; } .reveal :is(.side, .under) li { position: relative; margin: 0; padding-left: 26px; }
+.reveal .side li + li { margin-top: 18px; } .reveal :is(.side, .under) li::before { content: ""; position: absolute; left: 0; top: .42em; width: 11px; height: 11px; background: var(--brand, var(--s1)); }
+.reveal .under ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; margin-top: 10px; } .reveal .el-chain ~ .under ul { gap: 44px; } .reveal .el-phases ~ .under ul { gap: 20px; } .reveal .el-tiles ~ .under ul { gap: 24px; }
+
+/* Photos and the logo of the deck */
+.reveal .backdrop { position: absolute !important; inset: 0; z-index: -1; } .reveal .slides section:has(> .backdrop) { isolation: isolate; } .reveal .slides section .backdrop :is(p, img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.reveal .backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ground) 30%, color-mix(in srgb, var(--ground) 55%, transparent)); }
+.reveal .slides section[data-state~="cover"] .backdrop { left: 780px; clip-path: polygon(35% 0, 100% 0, 100% 100%, 0 100%); } .reveal section[data-state~="cover"] .backdrop::after, .reveal section[data-state~="cover"]:has(> .backdrop)::after { display: none; }
+.reveal .brandmark { line-height: 0; } .reveal .slides section .brandmark img { display: block; width: auto; height: 60px; padding: 8px 14px; background: #fff; box-sizing: border-box; }
+.reveal section[data-state~="cover"] .brandmark { position: absolute; left: 84px; bottom: 130px; } .reveal .slides section[data-state~="cover"] .brandmark img { padding: var(--plate, 0); height: 56px; }
+.reveal .tabs .brandmark { flex: none; display: grid; place-items: center; padding: 0 20px; } .reveal .slides section .tabs .brandmark img { height: 44px; padding: 5px 10px; } .reveal .slides section > .brandmark.corner { position: absolute; right: 80px; top: 24px; } .reveal .slides section > .brandmark.corner img { height: 48px; padding: var(--plate, 0); }

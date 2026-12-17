@@ -1,0 +1,4 @@
+* OpenStax, Biology for AP Courses: chapter 2 (water), chapter 3 (macromolecules), chapter 30.5 (transpiration)
+* OpenStax, Biology for AP Courses: chapter 4 (cells, endosymbiosis), chapter 5 (membranes, tonicity, the sodium-potassium pump)
+* OpenStax, Biology for AP Courses: chapter 6 (ATP, enzymes), chapter 7 (respiration), chapter 8 (photosynthesis)
+* OpenStax, Biology for AP Courses: chapter 9 (cell communication, quorum sensing), chapter 10 (cell cycle, cancer)

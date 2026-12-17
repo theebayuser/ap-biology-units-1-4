@@ -1,0 +1,17 @@
+/* Color schemes. Put one name in the `state` of the cover, for example `state := some "cover scheme-night"`, and deck.js gives it to all slides.
+   A slide with its own scheme name keeps it. A scheme is six colors: ground, ink, brand and the text on it, second (the result) and the text on it.
+   To make one for a subject, copy a line, take the brand color from the logo, and run check_deck.py: it measures the contrast. */
+.reveal .slides section[data-state~="scheme-navy"]   { --ground: #fff;    --ink: #14213d; --brand: #1f3a6d; --brand-ink: #fff;    --second: #b3410e; --on-point: #fff; }
+.reveal .slides section[data-state~="scheme-forest"] { --ground: #fff;    --ink: #1a1a1a; --brand: #1e6b45; --brand-ink: #fff;    --second: #a1305f; --on-point: #fff; }
+.reveal .slides section[data-state~="scheme-sun"]    { --ground: #fff;    --ink: #1a1a1a; --brand: #f2b705; --brand-ink: #1a1a1a; --second: #5b2a86; --on-point: #fff; }
+.reveal .slides section[data-state~="scheme-night"]  { --ground: #12161f; --ink: #f4f4f4; --brand: #f7971c; --brand-ink: #1a1a1a; --second: #5fd3c1; --on-point: #10231f; }
+.reveal .slides section[data-state~="scheme-deep"]   { --ground: #0d1b3d; --ink: #fff;    --brand: #8fb4ff; --brand-ink: #0d1b3d; --second: #ffc94d; --on-point: #1a1a1a; }
+.reveal .slides section[data-state~="scheme-board"]  { --ground: #16342b; --ink: #f6f3e7; --brand: #e9d8a6; --brand-ink: #16342b; --second: #ff9e6d; --on-point: #1a1a1a; }
+/* The other colors come from these six. */
+.reveal .slides section[data-state*="scheme-"] { --tint: color-mix(in srgb, var(--brand) 14%, var(--ground)); --mute: color-mix(in srgb, var(--ink) 72%, var(--ground)); --rule: color-mix(in srgb, var(--ink) 30%, var(--ground));
+  --corner: color-mix(in srgb, var(--ink) 7%, var(--ground)); --code-ground: color-mix(in srgb, var(--ink) 7%, var(--ground)); --s1: var(--brand); --s2: var(--second); --s3: var(--ink); }
+/* A dark brand color on a light ground: the title crosses the large cover triangle, so the triangle is a light tint and the corner has the full color. */
+.reveal .slides section:is([data-state~="scheme-navy"], [data-state~="scheme-forest"]) { --cover: color-mix(in srgb, var(--brand) 20%, var(--ground)); --corner: var(--brand); }
+/* Dark grounds: boxes and the large cover triangle are neutral, because an orange or yellow tint becomes brown. The cover corner has the full brand color.
+   Filled cells stay dark enough for light text. Add the name of a new dark scheme to this rule. */
+.reveal .slides section:is([data-state~="scheme-night"], [data-state~="scheme-deep"], [data-state~="scheme-board"]) { --tint: color-mix(in srgb, var(--ink) 12%, var(--ground)); --cover: var(--tint); --corner: var(--brand); --fill: .75; --plate: 8px 14px; }

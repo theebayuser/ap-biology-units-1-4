@@ -1,0 +1,22 @@
+/* The visual elements of Visuals.lean. They use the colors and sizes of the theme. The values after each comma are for a theme that does not set them. */
+.viz { --v-brand: var(--brand, var(--s1, #2f55c8)); --v-on: var(--brand-ink, #fff); --v-ink: var(--ink, #1a1a1a); --v-paper: var(--ground, #fff);
+  --v-tint: var(--tint, color-mix(in srgb, var(--v-brand) 16%, var(--v-paper))); --v-mute: var(--mute, color-mix(in srgb, var(--v-ink) 68%, var(--v-paper))); --v-rule: var(--rule, color-mix(in srgb, var(--v-ink) 25%, var(--v-paper))); }
+.reveal .viz { position: relative; flex: none; font-size: var(--t4, 20px); line-height: 1.25; color: var(--v-ink); }
+.viz svg { position: absolute; inset: 0; overflow: visible; }
+.viz > div { position: absolute; box-sizing: border-box; text-align: left; }
+.viz .b { display: grid; place-items: center; padding: 8px 14px; text-align: center; font-weight: 600; text-wrap: balance; }
+.viz .b.big { font-size: var(--t3, 24px); } .viz .b.left { justify-items: start; text-align: left; }
+.viz .tint { background: var(--v-tint); } .viz .ink { background: var(--v-ink); color: var(--v-paper); } .viz .brand { background: var(--v-brand); color: var(--v-on); }
+.viz .line { fill: none; stroke: var(--v-ink); stroke-width: 3; } .viz .head { fill: var(--v-ink); }
+.viz .label { color: var(--v-mute); white-space: nowrap; } .viz .label.mid { text-align: center; }
+.viz-causes .line { stroke: var(--v-brand); stroke-width: 6; } .viz-causes .head { fill: var(--v-brand); stroke: var(--v-brand); stroke-width: 5; stroke-linejoin: round; }
+.viz-timeline .rail { stroke: var(--v-rule); stroke-width: 6; } .viz-timeline .rail.full { stroke: var(--v-brand); }
+.viz-timeline .dot { fill: var(--v-paper); stroke: var(--v-brand); stroke-width: 4; } .viz-timeline .dot.full { fill: var(--v-brand); } .viz-timeline .dot.now { fill: var(--v-ink); stroke: var(--v-ink); }
+.viz .date { font-size: var(--t3, 24px); font-weight: 700; }
+.viz .events { display: grid; gap: 10px 24px; } .viz .events .title { font-size: var(--t3, 24px); font-weight: 600; line-height: 1.2; } .viz .events .text { line-height: 1.3; }
+.viz .items p { position: relative; padding: 16px 0 0 34px; line-height: 1.25; } .viz .items p::before, .viz .items p::after { content: ""; position: absolute; left: 0; background: var(--v-ink); }
+.viz .items p::before { top: 28px; width: 22px; height: 3px; } .viz .items p::after { top: 0; bottom: 0; width: 3px; } .viz .items p:last-child::after { bottom: auto; height: 31px; }
+.viz-sankey .bar { fill: var(--v-ink); } .viz-sankey .band { fill: none; stroke: var(--v-rule); } .viz-sankey .band.keep { stroke: var(--v-brand); }
+.viz-sankey .amount { white-space: nowrap; } .viz-sankey .amount b { margin-left: 8px; } .viz .unit { color: var(--v-mute); }
+.viz-map .land { fill: var(--v-rule); opacity: .55; } .viz-map .lead { stroke: var(--v-ink); stroke-width: 2; fill: none; } .viz-map .pin { fill: var(--v-ink); } .viz-map .halo { fill: var(--v-brand); opacity: .55; }
+.viz-map .name { padding: 0 12px; justify-items: start; text-align: left; }
